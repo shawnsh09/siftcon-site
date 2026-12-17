@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Siftcon — YouTube &amp; Music, Uninterrupted</title>
-  <meta name="description" content="Siftcon is a clean, open-source Android client for YouTube and YouTube Music. Ad-free, background playback, offline downloads, and free for everyone." />
-  <meta name="theme-color" content="#FAF8F5" />
+  <title>Siftcon</title>
+  <meta name="description" content="YouTube & Music, without the noise. Free open-source Android app." />
+  <meta name="theme-color" content="#FBF9F7" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/siftcon-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script>
     (function () {
@@ -23,288 +23,153 @@
   </script>
 </head>
 <body>
-  <!-- Minimal Editorial Header -->
-  <header class="site-header" id="siteHeader">
-    <div class="wrap header-inner">
-      <a href="#top" class="wordmark tap-target" aria-label="Siftcon home">
-        <img src="assets/siftcon-icon.png" alt="Siftcon" width="28" height="28" class="wordmark-icon" />
+  <!-- Quiet Floating Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand tap-scale" aria-label="Siftcon">
+        <img src="assets/siftcon-icon.png" alt="Siftcon" width="28" height="28" class="brand-img" />
         <span>Siftcon</span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary">
-        <a href="#overview" class="nav-item">Overview</a>
-        <a href="#releases" class="nav-item">Downloads</a>
-        <a href="#about" class="nav-item">About Siftcon</a>
-      </nav>
-
-      <button type="button" class="theme-btn ripple-host" id="themeToggle" aria-label="Toggle color theme">
-        <span class="theme-dot" aria-hidden="true"></span>
-        <span class="theme-label" id="themeLabel">Dark</span>
-      </button>
+      <div class="topbar-actions">
+        <button type="button" class="pill-btn ripple-host" id="aboutOpenBtn">About Siftcon</button>
+        <button type="button" class="icon-btn ripple-host" id="themeToggle" aria-label="Switch theme">
+          <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
     </div>
-    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
 
-  <main id="top">
-    <!-- Editorial Hero -->
+  <main id="top" class="page">
+    <!-- Centered App Hero -->
     <section class="hero">
-      <div class="wrap">
-        <div class="hero-kicker mono hero-stagger" style="--d: 0ms">
-          <span>ANDROID 7.0+</span>
-          <span class="sep">/</span>
-          <span id="heroVersion">V0.7.12</span>
-          <span class="sep">/</span>
-          <span>FREE &amp; OPEN SOURCE</span>
-        </div>
+      <div class="app-icon-wrap enter" style="--d: 0ms">
+        <div class="icon-glow" aria-hidden="true"></div>
+        <img src="assets/siftcon-icon.png" alt="Siftcon" width="96" height="96" class="app-icon" />
+      </div>
 
-        <h1 class="hero-headline hero-stagger" style="--d: 80ms">
-          YouTube &amp; Music,<br />
-          <em>uninterrupted.</em>
-        </h1>
+      <h1 class="hero-title enter" style="--d: 60ms">Siftcon</h1>
+      <p class="hero-sub enter" style="--d: 110ms">YouTube &amp; Music, without the noise.</p>
 
-        <div class="hero-bottom hero-stagger" style="--d: 170ms">
-          <p class="hero-lead">
-            One quiet, lightweight Android app for ad-free videos, background audio, and offline downloads—built to stay out of your way, with no account required.
-          </p>
+      <div class="version-line enter" style="--d: 150ms">
+        <span id="versionLabel">v0.7.12</span>
+        <span class="dot"></span>
+        <span>Android</span>
+        <span class="dot"></span>
+        <span id="sizeLabel">63.1 MB</span>
+      </div>
 
-          <div class="hero-actions">
+      <div class="cta-stack enter" style="--d: 200ms">
+        <a
+          id="primaryDownloadBtn"
+          href="https://github.com/shawnsh09/NouTube/releases/latest/download/Siftcon-arm64-v8a.apk"
+          class="download-btn ripple-host"
+          data-file="Siftcon-arm64-v8a.apk"
+        >
+          <svg class="dl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"></path>
+            <path d="m7 11 5 5 5-5"></path>
+            <path d="M5 20h14"></path>
+          </svg>
+          <span>Download APK</span>
+        </a>
+
+        <button type="button" class="arch-toggle tap-scale" id="archToggle" aria-expanded="false" aria-controls="archPanel">
+          <span>Other versions</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </button>
+
+        <div class="arch-panel" id="archPanel" aria-hidden="true">
+          <div class="arch-panel-inner">
             <a
-              id="primaryDownloadBtn"
+              id="arm64Link"
               href="https://github.com/shawnsh09/NouTube/releases/latest/download/Siftcon-arm64-v8a.apk"
-              class="btn-primary ripple-host"
-              data-download-label="Siftcon-arm64-v8a.apk"
+              class="arch-row ripple-host"
+              data-file="Siftcon-arm64-v8a.apk"
             >
-              <span class="btn-label">Download APK</span>
-              <span class="btn-sub mono" id="primaryMeta">arm64 · 63.1 MB</span>
-              <span class="btn-arrow" aria-hidden="true">↓</span>
+              <div>
+                <div class="arch-name">64-bit <span class="arch-tag">arm64-v8a</span></div>
+                <div class="arch-hint">Modern Android phones</div>
+              </div>
+              <span class="arch-size" id="arm64Size">63.1 MB</span>
             </a>
 
-            <div class="secondary-links">
-              <a
-                id="armv7HeroLink"
-                href="https://github.com/shawnsh09/NouTube/releases/latest/download/Siftcon-armeabi-v7a.apk"
-                class="text-link"
-                data-download-label="Siftcon-armeabi-v7a.apk"
-              >
-                32-bit Android (<span id="armv7HeroSize">59.3 MB</span>)
-              </a>
-              <span class="sep">·</span>
-              <a
-                href="https://github.com/shawnsh09/NouTube/releases"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-link"
-              >
-                All releases ↗
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+            <div class="arch-sep"></div>
 
-    <!-- Quiet Spec Strip -->
-    <section class="spec-strip" aria-label="Key facts">
-      <div class="wrap spec-grid">
-        <div class="spec-cell reveal" style="--d: 0ms">
-          <span class="spec-label mono">EXPERIENCE</span>
-          <span class="spec-value">Zero ads, zero Shorts clutter</span>
-        </div>
-        <div class="spec-cell reveal" style="--d: 60ms">
-          <span class="spec-label mono">PLAYBACK</span>
-          <span class="spec-value">Background &amp; screen-off audio</span>
-        </div>
-        <div class="spec-cell reveal" style="--d: 120ms">
-          <span class="spec-label mono">PRIVACY</span>
-          <span class="spec-value">Local history, no login needed</span>
-        </div>
-        <div class="spec-cell reveal" style="--d: 180ms">
-          <span class="spec-label mono">LICENSE</span>
-          <span class="spec-value">AGPL-3.0, free forever</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Editorial Feature Index -->
-    <section class="section" id="overview">
-      <div class="wrap editorial-split">
-        <div class="editorial-aside reveal">
-          <span class="kicker mono">01 — OVERVIEW</span>
-          <h2 class="section-heading">
-            Designed to feel native, <em>quiet</em>, and fast.
-          </h2>
-          <p class="aside-note">
-            Siftcon wraps YouTube and YouTube Music into a single distraction-free Android experience—stripping away interruptions while keeping everything familiar.
-          </p>
-        </div>
-
-        <ol class="feature-list">
-          <li class="feature-row reveal" style="--d: 0ms">
-            <span class="row-index mono">01</span>
-            <div class="row-body">
-              <h3>YouTube &amp; Music, unified</h3>
-              <p>Switch seamlessly between full-screen videos and YouTube Music inside one app without juggling separate clients or sitting through pre-roll and mid-roll ads.</p>
-            </div>
-          </li>
-          <li class="feature-row reveal" style="--d: 50ms">
-            <span class="row-index mono">02</span>
-            <div class="row-body">
-              <h3>True background playback</h3>
-              <p>Lock your phone or move to another app while podcasts, lectures, and playlists keep playing smoothly with native Android media notification controls.</p>
-            </div>
-          </li>
-          <li class="feature-row reveal" style="--d: 100ms">
-            <span class="row-index mono">03</span>
-            <div class="row-body">
-              <h3>Private without signing in</h3>
-              <p>Save watch history, bookmarks, playlists, and channel RSS feeds directly on your device—no Google account login required.</p>
-            </div>
-          </li>
-          <li class="feature-row reveal" style="--d: 150ms">
-            <span class="row-index mono">04</span>
-            <div class="row-body">
-              <h3>Built-in offline downloads</h3>
-              <p>Download video or Opus audio with embedded cover art and metadata straight to your phone whenever you want to listen offline.</p>
-            </div>
-          </li>
-          <li class="feature-row reveal" style="--d: 200ms">
-            <span class="row-index mono">05</span>
-            <div class="row-body">
-              <h3>Your feed, your rules</h3>
-              <p>Hide YouTube Shorts completely, block unwanted channels across feeds and posts, play original audio tracks, or customize the look with CSS.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Releases & Direct Downloads Ledger -->
-    <section class="section section-tinted" id="releases">
-      <div class="wrap">
-        <div class="ledger-header reveal">
-          <div>
-            <span class="kicker mono">02 — RELEASES</span>
-            <h2 class="section-heading">Latest build</h2>
-          </div>
-          <div class="ledger-meta mono">
-            <span id="releaseTag">v0.7.12</span>
-            <span class="sep">·</span>
-            <span id="releaseDate">Stable release</span>
-          </div>
-        </div>
-
-        <div class="ledger-box reveal" style="--d: 80ms">
-          <div class="apk-row">
-            <div class="apk-info">
-              <div class="apk-name">
-                <strong>Siftcon-arm64-v8a.apk</strong>
-                <span class="tag-pill">Recommended</span>
+            <a
+              id="armv7Link"
+              href="https://github.com/shawnsh09/NouTube/releases/latest/download/Siftcon-armeabi-v7a.apk"
+              class="arch-row ripple-host"
+              data-file="Siftcon-armeabi-v7a.apk"
+            >
+              <div>
+                <div class="arch-name">32-bit <span class="arch-tag">armeabi-v7a</span></div>
+                <div class="arch-hint">Older Android phones</div>
               </div>
-              <p class="apk-desc">For modern 64-bit Android phones (95%+ of devices)</p>
-            </div>
-            <div class="apk-action">
-              <span class="apk-size mono" id="arm64Size">63.1 MB</span>
-              <a
-                id="arm64Link"
-                href="https://github.com/shawnsh09/NouTube/releases/latest/download/Siftcon-arm64-v8a.apk"
-                class="btn-outline ripple-host"
-                data-download-label="Siftcon-arm64-v8a.apk"
-              >
-                <span>Download</span>
-                <span class="btn-arrow" aria-hidden="true">↓</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="apk-row">
-            <div class="apk-info">
-              <div class="apk-name">
-                <strong>Siftcon-armeabi-v7a.apk</strong>
-              </div>
-              <p class="apk-desc">For older or entry-level 32-bit Android devices</p>
-            </div>
-            <div class="apk-action">
-              <span class="apk-size mono" id="armv7Size">59.3 MB</span>
-              <a
-                id="armv7Link"
-                href="https://github.com/shawnsh09/NouTube/releases/latest/download/Siftcon-armeabi-v7a.apk"
-                class="btn-outline ripple-host"
-                data-download-label="Siftcon-armeabi-v7a.apk"
-              >
-                <span>Download</span>
-                <span class="btn-arrow" aria-hidden="true">↓</span>
-              </a>
-            </div>
+              <span class="arch-size" id="armv7Size">59.3 MB</span>
+            </a>
           </div>
         </div>
-
-        <div class="notes-block reveal" style="--d: 130ms">
-          <div class="notes-label mono">RELEASE NOTES</div>
-          <div class="notes-body" id="releaseNotes">
-            <p>Initial Siftcon release — ad-free YouTube &amp; YouTube Music with background playback, offline downloads, and zero login required.</p>
-          </div>
-        </div>
-
-        <p class="install-note reveal" style="--d: 160ms">
-          <strong>Installing for the first time?</strong> Open the downloaded APK and allow <em>Install unknown apps</em> for your browser or file manager when Android prompts. Newer versions published to GitHub Releases automatically appear here.
-        </p>
       </div>
     </section>
 
-    <!-- About Siftcon (Editorial Colophon) -->
-    <section class="section" id="about">
-      <div class="wrap about-layout">
-        <div class="about-left reveal">
-          <img src="assets/siftcon-icon.png" alt="Siftcon emblem" width="60" height="60" class="about-emblem" />
-          <span class="kicker mono">03 — ABOUT SIFTCON</span>
-        </div>
-
-        <div class="about-right reveal" style="--d: 90ms">
-          <blockquote class="about-quote">
-            Developed by ShawnSh under Sift Horizon Interactive, made by using an open-source project and is free for everyone.
-          </blockquote>
-
-          <dl class="colophon-grid">
-            <div>
-              <dt class="mono">DEVELOPER</dt>
-              <dd>ShawnSh</dd>
-            </div>
-            <div>
-              <dt class="mono">STUDIO</dt>
-              <dd>Sift Horizon Interactive</dd>
-            </div>
-            <div>
-              <dt class="mono">VERSION</dt>
-              <dd id="aboutVersion">0.7.12</dd>
-            </div>
-            <div>
-              <dt class="mono">LICENSE</dt>
-              <dd>
-                <a href="https://github.com/shawnsh09/NouTube/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="text-link">
-                  GNU AGPL-3.0 ↗
-                </a>
-              </dd>
-            </div>
-          </dl>
-        </div>
+    <!-- 2x2 Clean Feature Tiles -->
+    <section class="highlights" aria-label="Highlights">
+      <div class="tile tile-1 enter" style="--d: 260ms">
+        <h2>Ad-free</h2>
+        <p>Videos and music, uninterrupted.</p>
+      </div>
+      <div class="tile tile-2 enter" style="--d: 310ms">
+        <h2>Background play</h2>
+        <p>Keeps playing with screen off.</p>
+      </div>
+      <div class="tile tile-3 enter" style="--d: 360ms">
+        <h2>No login</h2>
+        <p>History and library stay local.</p>
+      </div>
+      <div class="tile tile-4 enter" style="--d: 410ms">
+        <h2>Downloads</h2>
+        <p>Save videos and audio offline.</p>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <span class="footer-copy">Siftcon — Sift Horizon Interactive</span>
-      <div class="footer-links">
-        <a href="#overview" class="nav-item">Overview</a>
-        <a href="#releases" class="nav-item">Downloads</a>
-        <a href="#about" class="nav-item">About Siftcon</a>
-        <a href="https://github.com/shawnsh09/NouTube" target="_blank" rel="noopener noreferrer" class="nav-item">Source Code ↗</a>
-      </div>
-    </div>
+  <footer class="footer">
+    <button type="button" class="footer-link tap-scale" id="aboutFooterBtn">About Siftcon</button>
+    <span class="dot"></span>
+    <a href="https://github.com/shawnsh09/NouTube/releases" target="_blank" rel="noopener noreferrer" class="footer-link tap-scale">Releases</a>
+    <span class="dot"></span>
+    <a href="https://github.com/shawnsh09/NouTube" target="_blank" rel="noopener noreferrer" class="footer-link tap-scale">Source</a>
   </footer>
 
-  <!-- Native-feel Material 3 Toast -->
-  <div class="m3-toast" id="m3Toast" role="status" aria-live="polite" aria-hidden="true"></div>
+  <!-- Material 3 Bottom Sheet: About Siftcon -->
+  <div class="sheet-backdrop" id="aboutSheet" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <img src="assets/siftcon-icon.png" alt="Siftcon" width="48" height="48" class="sheet-icon" />
+        <div>
+          <h2 id="sheetTitle">Siftcon</h2>
+          <span class="sheet-ver" id="sheetVersion">v0.7.12</span>
+        </div>
+      </div>
+      <p class="sheet-text">
+        Developed by ShawnSh under Sift Horizon Interactive, made by using an open-source project and is free for everyone.
+      </p>
+      <button type="button" class="sheet-close ripple-host" id="aboutCloseBtn">Close</button>
+    </div>
+  </div>
+
+  <!-- Quiet Download Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true"></div>
 
   <script src="app.js"></script>
 </body>
