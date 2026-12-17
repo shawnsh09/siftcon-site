@@ -4,172 +4,151 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Siftcon</title>
-  <meta name="description" content="YouTube & Music, without the noise. Free open-source Android app." />
-  <meta name="theme-color" content="#FBF9F7" />
+  <meta name="description" content="Siftcon — Ad-free YouTube and YouTube Music for Android." />
+  <meta name="theme-color" content="#FFFFFF" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/siftcon-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script>
     (function () {
       try {
         var saved = localStorage.getItem('siftcon-theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', saved || (dark ? 'dark' : 'light'));
       } catch (e) {}
     })();
   </script>
 </head>
 <body>
-  <!-- Quiet Floating Header -->
   <header class="topbar">
-    <div class="topbar-inner">
-      <a href="#top" class="brand tap-scale" aria-label="Siftcon">
-        <img src="assets/siftcon-icon.png" alt="Siftcon" width="28" height="28" class="brand-img" />
-        <span>Siftcon</span>
-      </a>
+    <a href="#top" class="brand">
+      <img src="assets/siftcon-icon.png" alt="Siftcon" width="26" height="26" class="brand-img" />
+      <span>Siftcon</span>
+    </a>
 
-      <div class="topbar-actions">
-        <button type="button" class="pill-btn ripple-host" id="aboutOpenBtn">About Siftcon</button>
-        <button type="button" class="icon-btn ripple-host" id="themeToggle" aria-label="Switch theme">
-          <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-      </div>
+    <div class="topbar-right">
+      <button type="button" class="text-btn" id="aboutOpenBtn">About Siftcon</button>
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch theme">
+        <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
     </div>
   </header>
 
-  <main id="top" class="page">
-    <!-- Centered App Hero -->
+  <main id="top" class="main">
     <section class="hero">
-      <div class="app-icon-wrap enter" style="--d: 0ms">
-        <div class="icon-glow" aria-hidden="true"></div>
-        <img src="assets/siftcon-icon.png" alt="Siftcon" width="96" height="96" class="app-icon" />
-      </div>
-
-      <h1 class="hero-title enter" style="--d: 60ms">Siftcon</h1>
-      <p class="hero-sub enter" style="--d: 110ms">YouTube &amp; Music, without the noise.</p>
-
-      <div class="version-line enter" style="--d: 150ms">
+      <img src="assets/siftcon-icon.png" alt="Siftcon" width="84" height="84" class="app-icon" />
+      <h1 class="title">Siftcon</h1>
+      <p class="subtitle">YouTube &amp; Music, ad-free.</p>
+      <p class="meta">
         <span id="versionLabel">v0.7.12</span>
-        <span class="dot"></span>
-        <span>Android</span>
-        <span class="dot"></span>
+        <span>&bull;</span>
+        <span>Android 7.0+</span>
+        <span>&bull;</span>
         <span id="sizeLabel">63.1 MB</span>
-      </div>
+      </p>
 
-      <div class="cta-stack enter" style="--d: 200ms">
+      <div class="cta-wrap">
         <a
           id="primaryDownloadBtn"
-          href="https://github.com/shawnsh09/NouTube/releases/latest/download/Siftcon-arm64-v8a.apk"
-          class="download-btn ripple-host"
-          data-file="Siftcon-arm64-v8a.apk"
+          href="https://github.com/shawnsh09/NouTube/releases/download/v0.7.12/Siftcon-arm64-v8a.apk"
+          download="Siftcon-arm64-v8a.apk"
+          class="btn-download"
         >
-          <svg class="dl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3v12"></path>
-            <path d="m7 11 5 5 5-5"></path>
-            <path d="M5 20h14"></path>
-          </svg>
-          <span>Download APK</span>
+          Download APK
         </a>
 
-        <button type="button" class="arch-toggle tap-scale" id="archToggle" aria-expanded="false" aria-controls="archPanel">
-          <span>Other versions</span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m6 9 6 6 6-6"></path>
-          </svg>
-        </button>
+        <p class="inapp-notice" id="inAppNotice" hidden>
+          Inside an in-app browser? Tap <strong>&vellip;</strong> and choose <strong>Open in browser</strong> to download.
+        </p>
 
-        <div class="arch-panel" id="archPanel" aria-hidden="true">
-          <div class="arch-panel-inner">
+        <details class="versions">
+          <summary class="versions-summary">Other versions</summary>
+          <div class="versions-list">
             <a
               id="arm64Link"
-              href="https://github.com/shawnsh09/NouTube/releases/latest/download/Siftcon-arm64-v8a.apk"
-              class="arch-row ripple-host"
-              data-file="Siftcon-arm64-v8a.apk"
+              href="https://github.com/shawnsh09/NouTube/releases/download/v0.7.12/Siftcon-arm64-v8a.apk"
+              download="Siftcon-arm64-v8a.apk"
+              class="ver-row"
             >
               <div>
-                <div class="arch-name">64-bit <span class="arch-tag">arm64-v8a</span></div>
-                <div class="arch-hint">Modern Android phones</div>
+                <div class="ver-title">64-bit (arm64-v8a)</div>
+                <div class="ver-sub">Most modern Android phones</div>
               </div>
-              <span class="arch-size" id="arm64Size">63.1 MB</span>
+              <span class="ver-size" id="arm64Size">63.1 MB</span>
             </a>
-
-            <div class="arch-sep"></div>
 
             <a
               id="armv7Link"
-              href="https://github.com/shawnsh09/NouTube/releases/latest/download/Siftcon-armeabi-v7a.apk"
-              class="arch-row ripple-host"
-              data-file="Siftcon-armeabi-v7a.apk"
+              href="https://github.com/shawnsh09/NouTube/releases/download/v0.7.12/Siftcon-armeabi-v7a.apk"
+              download="Siftcon-armeabi-v7a.apk"
+              class="ver-row"
             >
               <div>
-                <div class="arch-name">32-bit <span class="arch-tag">armeabi-v7a</span></div>
-                <div class="arch-hint">Older Android phones</div>
+                <div class="ver-title">32-bit (armeabi-v7a)</div>
+                <div class="ver-sub">Older Android phones</div>
               </div>
-              <span class="arch-size" id="armv7Size">59.3 MB</span>
+              <span class="ver-size" id="armv7Size">59.3 MB</span>
             </a>
           </div>
-        </div>
+        </details>
       </div>
     </section>
 
-    <!-- 2x2 Clean Feature Tiles -->
-    <section class="highlights" aria-label="Highlights">
-      <div class="tile tile-1 enter" style="--d: 260ms">
-        <h2>Ad-free</h2>
-        <p>Videos and music, uninterrupted.</p>
-      </div>
-      <div class="tile tile-2 enter" style="--d: 310ms">
-        <h2>Background play</h2>
-        <p>Keeps playing with screen off.</p>
-      </div>
-      <div class="tile tile-3 enter" style="--d: 360ms">
-        <h2>No login</h2>
-        <p>History and library stay local.</p>
-      </div>
-      <div class="tile tile-4 enter" style="--d: 410ms">
-        <h2>Downloads</h2>
-        <p>Save videos and audio offline.</p>
+    <section class="features" aria-label="Features">
+      <div class="feature-card">
+        <div class="f-row">
+          <h2>Ad-free playback</h2>
+          <p>YouTube and YouTube Music in one app without ads.</p>
+        </div>
+        <div class="f-row">
+          <h2>Background play</h2>
+          <p>Keep listening with your screen off or in other apps.</p>
+        </div>
+        <div class="f-row">
+          <h2>No login required</h2>
+          <p>Watch history, playlists, and RSS feeds stay on your phone.</p>
+        </div>
+        <div class="f-row">
+          <h2>Offline downloads</h2>
+          <p>Save videos and audio directly to your device.</p>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <button type="button" class="footer-link tap-scale" id="aboutFooterBtn">About Siftcon</button>
-    <span class="dot"></span>
-    <a href="https://github.com/shawnsh09/NouTube/releases" target="_blank" rel="noopener noreferrer" class="footer-link tap-scale">Releases</a>
-    <span class="dot"></span>
-    <a href="https://github.com/shawnsh09/NouTube" target="_blank" rel="noopener noreferrer" class="footer-link tap-scale">Source</a>
+    <button type="button" class="footer-btn" id="aboutFooterBtn">About Siftcon</button>
+    <span>&bull;</span>
+    <a href="https://github.com/shawnsh09/NouTube/releases" target="_blank" rel="noopener noreferrer" class="footer-btn">Releases</a>
+    <span>&bull;</span>
+    <a href="https://github.com/shawnsh09/NouTube" target="_blank" rel="noopener noreferrer" class="footer-btn">Source</a>
   </footer>
 
-  <!-- Material 3 Bottom Sheet: About Siftcon -->
-  <div class="sheet-backdrop" id="aboutSheet" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-    <div class="sheet-card">
-      <div class="sheet-handle" aria-hidden="true"></div>
-      <div class="sheet-head">
-        <img src="assets/siftcon-icon.png" alt="Siftcon" width="48" height="48" class="sheet-icon" />
+  <!-- Clean Native-Speed About Sheet -->
+  <div class="modal" id="aboutModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <img src="assets/siftcon-icon.png" alt="Siftcon" width="42" height="42" class="modal-icon" />
         <div>
-          <h2 id="sheetTitle">Siftcon</h2>
-          <span class="sheet-ver" id="sheetVersion">v0.7.12</span>
+          <h2 id="aboutTitle">Siftcon</h2>
+          <span class="modal-ver" id="modalVersion">v0.7.12</span>
         </div>
       </div>
-      <p class="sheet-text">
+      <p class="modal-body">
         Developed by ShawnSh under Sift Horizon Interactive, made by using an open-source project and is free for everyone.
       </p>
-      <button type="button" class="sheet-close ripple-host" id="aboutCloseBtn">Close</button>
+      <button type="button" class="modal-close" id="aboutCloseBtn">Close</button>
     </div>
   </div>
-
-  <!-- Quiet Download Toast -->
-  <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true"></div>
 
   <script src="app.js"></script>
 </body>
