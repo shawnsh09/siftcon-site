@@ -63,6 +63,8 @@ img {
   display: block;
 }
 
+[hidden] { display: none !important; }
+
 /* Sticky Header */
 .topbar {
   position: sticky;

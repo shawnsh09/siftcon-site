@@ -124,10 +124,8 @@ function fmtMB(bytes) {
     if (arm64) {
       const sz = fmtMB(arm64.size);
       const btn1 = document.getElementById('primaryDownloadBtn');
-      const btn2 = document.getElementById('aboutDownloadBtn');
       const s1 = document.getElementById('sizeLabel');
       if (btn1) btn1.href = arm64.browser_download_url;
-      if (btn2) btn2.href = arm64.browser_download_url;
       if (s1 && sz) s1.textContent = sz;
     }
   } catch (_) {}
