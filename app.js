@@ -1,4 +1,4 @@
-// Siftcon — Instant Theme Toggle, About Modal, In-App Browser Notice & Live Releases
+// Siftcon — Instant Theme Toggle, About Modal, In-App Browser Notice & Live arm64 Release
 
 const GITHUB_REPO = 'shawnsh09/NouTube';
 const RELEASES_API = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
@@ -43,14 +43,14 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') setModal(false);
 });
 
-// 3. Detect Instagram / Facebook In-App WebView (which blocks direct APK downloads)
+// 3. Detect In-App WebView (Instagram / Facebook / etc.)
 const ua = navigator.userAgent || '';
 if (/Instagram|FBAN|FBAV|Snapchat|Line/i.test(ua)) {
   const notice = document.getElementById('inAppNotice');
   if (notice) notice.hidden = false;
 }
 
-// 4. Auto-Sync Latest Release from GitHub Releases
+// 4. Auto-Sync Latest arm64-v8a Release from GitHub Releases
 function fmtMB(bytes) {
   return bytes ? (bytes / (1024 * 1024)).toFixed(1) + ' MB' : '';
 }
@@ -64,7 +64,6 @@ function fmtMB(bytes) {
     const assets = Array.isArray(rel.assets) ? rel.assets : [];
 
     const arm64 = assets.find((a) => /arm64-v8a.*\.apk$/i.test(a.name)) || assets.find((a) => /\.apk$/i.test(a.name));
-    const armv7 = assets.find((a) => /armeabi-v7a.*\.apk$/i.test(a.name));
 
     const vEl = document.getElementById('versionLabel');
     const mvEl = document.getElementById('modalVersion');
@@ -74,21 +73,9 @@ function fmtMB(bytes) {
     if (arm64) {
       const sz = fmtMB(arm64.size);
       const btn = document.getElementById('primaryDownloadBtn');
-      const link = document.getElementById('arm64Link');
       const s1 = document.getElementById('sizeLabel');
-      const s2 = document.getElementById('arm64Size');
       if (btn) btn.href = arm64.browser_download_url;
-      if (link) link.href = arm64.browser_download_url;
       if (s1 && sz) s1.textContent = sz;
-      if (s2 && sz) s2.textContent = sz;
-    }
-
-    if (armv7) {
-      const sz = fmtMB(armv7.size);
-      const link = document.getElementById('armv7Link');
-      const s = document.getElementById('armv7Size');
-      if (link) link.href = armv7.browser_download_url;
-      if (s && sz) s.textContent = sz;
     }
   } catch (_) {}
 })();
