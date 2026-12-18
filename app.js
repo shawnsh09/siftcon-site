@@ -109,7 +109,7 @@ function fmtMB(bytes) {
     const res = await fetch(RELEASES_API, { headers: { Accept: 'application/vnd.github+json' } });
     if (!res.ok) return;
     const rel = await res.json();
-    const tag = rel.tag_name || 'v0.7.12';
+    const tag = rel.tag_name || 'v2.16';
     const assets = Array.isArray(rel.assets) ? rel.assets : [];
 
     const arm64 = assets.find((a) => /arm64-v8a.*\.apk$/i.test(a.name)) || assets.find((a) => /\.apk$/i.test(a.name));
@@ -120,6 +120,11 @@ function fmtMB(bytes) {
     if (vEl) vEl.textContent = tag;
     if (avLine) avLine.textContent = `${tag} • Free for everyone`;
     if (avTable) avTable.textContent = tag;
+    const coreEl = document.getElementById('aboutCoreVersion');
+    if (coreEl && rel.body) {
+      const m = rel.body.match(/NouTube\s+v?[0-9.]+/i);
+      if (m) coreEl.textContent = m[0];
+    }
 
     if (arm64) {
       const sz = fmtMB(arm64.size);
