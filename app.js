@@ -118,7 +118,7 @@ function fmtMB(bytes) {
     const avLine = document.getElementById('aboutVersionLine');
     const avTable = document.getElementById('aboutTableVersion');
     if (vEl) vEl.textContent = tag;
-    if (avLine) avLine.textContent = `${tag} • Free for everyone`;
+    if (avLine) avLine.textContent = `${tag} • Android`;
     if (avTable) avTable.textContent = tag;
     const coreEl = document.getElementById('aboutCoreVersion');
     if (coreEl && rel.body) {
