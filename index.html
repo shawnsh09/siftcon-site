@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Siftcon</title>
-  <meta name="description" content="Siftcon — Ad-free YouTube and YouTube Music for Android." />
+  <meta name="description" content="Siftcon — Ad-free YouTube and YouTube Music for Android, free for everyone." />
   <meta name="theme-color" content="#FFFFFF" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/siftcon-icon.png" />
@@ -23,11 +23,20 @@
   </script>
 </head>
 <body>
+  <!-- Sticky Top Bar -->
   <header class="topbar">
-    <a href="#top" class="brand">
-      <img src="assets/siftcon-icon.png" alt="Siftcon" width="26" height="26" class="brand-img" />
-      <span>Siftcon</span>
-    </a>
+    <div class="topbar-left">
+      <a href="#home" class="brand" id="brandHomeBtn">
+        <img src="assets/siftcon-icon.png" alt="Siftcon" width="26" height="26" class="brand-img" />
+        <span>Siftcon</span>
+      </a>
+      <button type="button" class="back-btn" id="backToHomeBtn" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+        <span>Back</span>
+      </button>
+    </div>
 
     <div class="topbar-right">
       <button type="button" class="text-btn" id="aboutOpenBtn">About Siftcon</button>
@@ -43,79 +52,208 @@
     </div>
   </header>
 
-  <main id="top" class="main">
-    <section class="hero">
-      <img src="assets/siftcon-icon.png" alt="Siftcon" width="84" height="84" class="app-icon" />
-      <h1 class="title">Siftcon</h1>
-      <p class="subtitle">YouTube &amp; Music, ad-free.</p>
-      <p class="meta">
-        <span id="versionLabel">v0.7.12</span>
-        <span>&bull;</span>
-        <span>Android 7.0+</span>
-        <span>&bull;</span>
-        <span id="sizeLabel">63.1 MB</span>
-      </p>
+  <!-- VIEW 1: Home Page -->
+  <div class="view view-active" id="homeView">
+    <main class="main">
+      <section class="hero">
+        <img src="assets/siftcon-icon.png" alt="Siftcon" width="84" height="84" class="app-icon" />
+        <h1 class="title">Siftcon</h1>
+        <p class="subtitle">YouTube &amp; Music, ad-free.</p>
+        <p class="meta">
+          <span id="versionLabel">v0.7.12</span>
+          <span>&bull;</span>
+          <span>Android (64-bit)</span>
+          <span>&bull;</span>
+          <span id="sizeLabel">62.9 MB</span>
+        </p>
 
-      <div class="cta-wrap">
+        <div class="cta-wrap">
+          <a
+            id="primaryDownloadBtn"
+            href="https://github.com/shawnsh09/NouTube/releases/latest/download/Siftcon-arm64-v8a.apk"
+            download="Siftcon-arm64-v8a.apk"
+            class="btn-download"
+          >
+            Download APK
+          </a>
+
+          <p class="inapp-notice" id="inAppNotice" hidden>
+            Inside an in-app browser? Tap <strong>&vellip;</strong> and choose <strong>Open in browser</strong> to download.
+          </p>
+        </div>
+      </section>
+
+      <section class="features" aria-label="Features">
+        <div class="card">
+          <div class="row">
+            <h2>Ad-free playback</h2>
+            <p>YouTube and YouTube Music in one app without ads.</p>
+          </div>
+          <div class="row">
+            <h2>Background play</h2>
+            <p>Keep listening with your screen off or in other apps.</p>
+          </div>
+          <div class="row">
+            <h2>No login required</h2>
+            <p>Watch history, playlists, and RSS feeds stay on your phone.</p>
+          </div>
+          <div class="row">
+            <h2>Offline downloads</h2>
+            <p>Save videos and audio directly to your device.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <button type="button" class="footer-btn" id="aboutFooterBtn">About Siftcon</button>
+      <span>&bull;</span>
+      <a href="https://github.com/shawnsh09/NouTube/releases" target="_blank" rel="noopener noreferrer" class="footer-btn">Releases</a>
+      <span>&bull;</span>
+      <a href="https://github.com/shawnsh09/NouTube" target="_blank" rel="noopener noreferrer" class="footer-btn">Source</a>
+    </footer>
+  </div>
+
+  <!-- VIEW 2: Full-Page About Siftcon (Smooth Native Slide Transition) -->
+  <div class="view" id="aboutView" hidden>
+    <main class="main about-main">
+      <section class="about-hero">
+        <img src="assets/siftcon-icon.png" alt="Siftcon" width="64" height="64" class="about-icon" />
+        <h1 class="about-heading">About Siftcon</h1>
+        <p class="about-sub" id="aboutVersionLine">v0.7.12 &bull; Free for everyone</p>
+        <p class="about-statement">
+          Developed by <strong>ShawnSh</strong> under <strong>Sift Horizon Interactive</strong>, made by using an open-source project and is free for everyone.
+        </p>
+      </section>
+
+      <!-- How It Was Made -->
+      <section class="about-section">
+        <h2 class="section-label">How Siftcon is built</h2>
+        <div class="card">
+          <div class="row">
+            <h3>Built on an open-source foundation</h3>
+            <p>Siftcon is based on an open-source Android project (licensed under GNU AGPL-3.0). It wraps YouTube and YouTube Music in a lightweight native container, removes ads, and hooks Android's media controls for smooth background playback.</p>
+          </div>
+          <div class="row">
+            <h3>Cleaned up &amp; tailored</h3>
+            <p>Unnecessary clutter like paid sync plans and developer scripts have been removed so the app stays simple, fast, and focused on watching and listening.</p>
+          </div>
+          <div class="row">
+            <h3>Always free, no trackers</h3>
+            <p>There are no subscriptions, no paywalls, and no hidden analytics. Your watch history and library stay strictly on your device.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- How to Install (A to Z) -->
+      <section class="about-section">
+        <h2 class="section-label">How to install</h2>
+        <div class="card">
+          <div class="row step-row">
+            <span class="step-num">1</span>
+            <div>
+              <h3>Download the APK</h3>
+              <p>Tap <strong>Download APK</strong> on this site to get the latest 64-bit Android build. If you opened the link inside Instagram or another app, tap <strong>&vellip;</strong> and select <strong>Open in browser</strong> first.</p>
+            </div>
+          </div>
+          <div class="row step-row">
+            <span class="step-num">2</span>
+            <div>
+              <h3>Allow installation once</h3>
+              <p>Open the downloaded file from your Downloads folder. If Android prompts <em>Install unknown apps</em>, tap <strong>Settings</strong>, turn on permission for your browser or file manager, and tap <strong>Install</strong>.</p>
+            </div>
+          </div>
+          <div class="row step-row">
+            <span class="step-num">3</span>
+            <div>
+              <h3>Easy future updates</h3>
+              <p>Whenever a newer version is released, this website updates automatically. Just download and install it directly over the old app—your bookmarks and settings stay intact.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Complete Usage Guide (A to Z) -->
+      <section class="about-section">
+        <h2 class="section-label">How to use Siftcon</h2>
+        <div class="card">
+          <div class="row">
+            <h3>Switch between YouTube &amp; YouTube Music</h3>
+            <p>Use the toolbar switcher inside Siftcon to jump between standard videos and YouTube Music anytime inside the same app.</p>
+          </div>
+          <div class="row">
+            <h3>Background &amp; screen-off playback</h3>
+            <p>Play any video, song, or podcast and lock your phone or switch apps. Audio keeps running smoothly with play, pause, and skip controls on your lock screen.</p>
+          </div>
+          <div class="row">
+            <h3>Manage library &amp; history without login</h3>
+            <p>Save favorites into folders, browse your watch history, and follow channel RSS feeds locally—no Google account login is needed.</p>
+          </div>
+          <div class="row">
+            <h3>Hide Shorts &amp; block unwanted channels</h3>
+            <p>Go to <strong>Settings &rsaquo; YouTube &rsaquo; Preferences</strong> to hide YouTube Shorts, or open <strong>Blocklist</strong> to filter out specific channels or title keywords.</p>
+          </div>
+          <div class="row">
+            <h3>Download videos &amp; audio offline</h3>
+            <p>Tap the download option on any video to save video or Opus audio (with embedded cover art) directly to your phone's storage.</p>
+          </div>
+          <div class="row">
+            <h3>Customize appearance &amp; backup data</h3>
+            <p>Open <strong>Settings &rsaquo; Siftcon &rsaquo; Appearance</strong> to pick Light, Dark, or System theme and rearrange toolbar buttons. Use <strong>Settings &rsaquo; Tools &rsaquo; Import &amp; export</strong> to back up or restore your data anytime.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Project Info -->
+      <section class="about-section">
+        <h2 class="section-label">Project details</h2>
+        <div class="card">
+          <div class="kv-row">
+            <span class="kv-key">Developer</span>
+            <span class="kv-val">ShawnSh</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">Studio</span>
+            <span class="kv-val">Sift Horizon Interactive</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">Current Version</span>
+            <span class="kv-val" id="aboutTableVersion">v0.7.12</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">Compatibility</span>
+            <span class="kv-val">Modern Android (64-bit)</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">License</span>
+            <a href="https://github.com/shawnsh09/NouTube/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="kv-link">GNU AGPL-3.0</a>
+          </div>
+          <div class="kv-row">
+            <span class="kv-key">Source Code</span>
+            <a href="https://github.com/shawnsh09/NouTube" target="_blank" rel="noopener noreferrer" class="kv-link">GitHub</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="about-cta">
         <a
-          id="primaryDownloadBtn"
+          id="aboutDownloadBtn"
           href="https://github.com/shawnsh09/NouTube/releases/latest/download/Siftcon-arm64-v8a.apk"
           download="Siftcon-arm64-v8a.apk"
           class="btn-download"
         >
-          Download APK
+          Download Siftcon APK
         </a>
-
-        <p class="inapp-notice" id="inAppNotice" hidden>
-          Inside an in-app browser? Tap <strong>&vellip;</strong> and choose <strong>Open in browser</strong> to download.
-        </p>
       </div>
-    </section>
+    </main>
 
-    <section class="features" aria-label="Features">
-      <div class="feature-card">
-        <div class="f-row">
-          <h2>Ad-free playback</h2>
-          <p>YouTube and YouTube Music in one app without ads.</p>
-        </div>
-        <div class="f-row">
-          <h2>Background play</h2>
-          <p>Keep listening with your screen off or in other apps.</p>
-        </div>
-        <div class="f-row">
-          <h2>No login required</h2>
-          <p>Watch history, playlists, and RSS feeds stay on your phone.</p>
-        </div>
-        <div class="f-row">
-          <h2>Offline downloads</h2>
-          <p>Save videos and audio directly to your device.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <button type="button" class="footer-btn" id="aboutFooterBtn">About Siftcon</button>
-    <span>&bull;</span>
-    <a href="https://github.com/shawnsh09/NouTube/releases" target="_blank" rel="noopener noreferrer" class="footer-btn">Releases</a>
-    <span>&bull;</span>
-    <a href="https://github.com/shawnsh09/NouTube" target="_blank" rel="noopener noreferrer" class="footer-btn">Source</a>
-  </footer>
-
-  <div class="modal" id="aboutModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
-    <div class="modal-card">
-      <div class="modal-head">
-        <img src="assets/siftcon-icon.png" alt="Siftcon" width="42" height="42" class="modal-icon" />
-        <div>
-          <h2 id="aboutTitle">Siftcon</h2>
-          <span class="modal-ver" id="modalVersion">v0.7.12</span>
-        </div>
-      </div>
-      <p class="modal-body">
-        Developed by ShawnSh under Sift Horizon Interactive, made by using an open-source project and is free for everyone.
-      </p>
-      <button type="button" class="modal-close" id="aboutCloseBtn">Close</button>
-    </div>
+    <footer class="footer">
+      <button type="button" class="footer-btn" id="footerHomeBtn">Home</button>
+      <span>&bull;</span>
+      <a href="https://github.com/shawnsh09/NouTube/releases" target="_blank" rel="noopener noreferrer" class="footer-btn">Releases</a>
+      <span>&bull;</span>
+      <a href="https://github.com/shawnsh09/NouTube" target="_blank" rel="noopener noreferrer" class="footer-btn">Source</a>
+    </footer>
   </div>
 
   <script src="app.js"></script>
